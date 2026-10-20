@@ -1,31 +1,13 @@
 // ============================================================
 //  ХРАНИЛИЩЕ
 // ============================================================
-const STORAGE_KEY = "flashcards-state-v4";
+const STORAGE_KEY = "flashcards-state-v5";
 
 const DEFAULT_DECKS = [
   {
-    name: "Английский",
+    name: "Папка",
     cards: [
-      { word: "apple",      definition: "яблоко",              favorite: false },
-      { word: "book",       definition: "книга",               favorite: false },
-      { word: "window",     definition: "окно",                favorite: false }
-    ]
-  },
-  {
-    name: "Столицы мира",
-    cards: [
-      { word: "Франция",    definition: "Париж",               favorite: false },
-      { word: "Япония",     definition: "Токио",               favorite: false },
-      { word: "Бразилия",   definition: "Бразилиа",            favorite: false }
-    ]
-  },
-  {
-    name: "Наука: основы",
-    cards: [
-      { word: "H₂O",        definition: "Химическая формула воды", favorite: false },
-      { word: "Фотосинтез", definition: "Процесс, при котором растения превращают свет в энергию", favorite: false },
-      { word: "Гравитация", definition: "Сила притяжения между телами, обладающими массой", favorite: false }
+      { word: "Понятие",      definition: "Определеие",              favorite: false }
     ]
   }
 ];
