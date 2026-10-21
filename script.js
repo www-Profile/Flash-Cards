@@ -318,10 +318,10 @@ function renderDeckList() {
     name.className = "deck-item__name";
     name.textContent = deck.name;
 
-const favCount = deck.cards.filter((c) => c.favorite).length;
-const count = document.createElement("span");
-count.className = "deck-item__count";
-count.textContent = `🃏 ${deck.cards.length} · ⭐ ${favCount}`;
+    const favCount = deck.cards.filter((c) => c.favorite).length;
+    const count = document.createElement("span");
+    count.className = "deck-item__count";
+    count.textContent = `🃏 ${deck.cards.length} · ⭐ ${favCount}`;
 
     const del = document.createElement("button");
     del.className = "deck-item__delete";
@@ -335,7 +335,13 @@ count.textContent = `🃏 ${deck.cards.length} · ⭐ ${favCount}`;
     li.appendChild(name);
     li.appendChild(count);
     li.appendChild(del);
-    li.addEventListener("click", () => switchDeck(index));
+
+    // Тап по li — переключение раздела.
+    // Игнорируем тап по кнопке удаления.
+    li.addEventListener("click", (e) => {
+      if (e.target.closest(".deck-item__delete")) return;
+      switchDeck(index);
+    });
 
     deckListEl.appendChild(li);
   });
@@ -348,15 +354,15 @@ function switchDeck(index) {
   isAnimating = false;
   cardEl.classList.remove("is-flipped");
 
-  // Сбрасываем порядок под новый раздел
   const deck = currentDeck();
   viewOrder = deck.cards.map((_, i) => i);
+
+  closeDecksModal();
 
   if (settings.shuffleOnStart) {
     sortCards("random");
   } else {
     saveState();
-    closeDecksModal();
     loadCurrentCard();
   }
 }
@@ -602,6 +608,7 @@ function sortCards(mode) {
   saveState();
   loadCurrentCard();
   updateSortMenu();
+    closeDecksModal();
 }
 
 function updateSortMenu() {
@@ -739,3 +746,4 @@ applySettings();
 if (settings.shuffleOnStart) sortCards("random");
 loadCurrentCard();
 updateSortMenu();
+
